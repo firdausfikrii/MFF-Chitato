@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">My Project</string>
+
+    <string name="project_title">Chitato</string>
+    <string name="project_description">
+        Chitato merupakan makanan ringan berbahan dasar kentang
+        dengan berbagai pilihan rasa.
+    </string>
+
+    <string name="nutrition_title">Komposisi Gizi</string>
+    <string name="nutrition">
+        Energi: 140 kkal
+        \nLemak: 8 g
+        \nKarbohidrat: 15 g
+        \nProtein: 2 g
+        \nNatrium: 180 mg
+    </string>
+</resources>
