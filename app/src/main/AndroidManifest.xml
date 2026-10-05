@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MFFChitato">
         <activity
-            android:name=".Pertemuan_3.ThirdActivity"
+            android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,11 +22,19 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity"
+            android:name=".Pertemuan_3.ThirdActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Pertemuan_3.ThirdResultActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RengginangSabit.MenuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RengginangSabit.DetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
