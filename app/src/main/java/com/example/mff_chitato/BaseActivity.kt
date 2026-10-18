@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.mff_chitato.Home.HomeFragment
+import com.example.mff_chitato.Menu.MenuFragment
 import com.example.mff_chitato.databinding.ActivityBaseBinding
 
 class BaseActivity : AppCompatActivity() {
@@ -30,7 +31,7 @@ class BaseActivity : AppCompatActivity() {
                     true
                 }
                 R.id.menu -> {
-                    Toast.makeText(this, "Menu Clicked", Toast.LENGTH_SHORT).show()
+                    replaceFragment(MenuFragment())
                     true
                 }
                 R.id.keranjang -> {

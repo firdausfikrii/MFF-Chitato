@@ -10,8 +10,7 @@ import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import com.example.mff_chitato.AuthActivity
 import com.example.mff_chitato.Profile.ProfileActivity
-import com.example.mff_chitato.R
-import com.example.mff_chitato.RengginangSabit.MenuActivity
+import com.example.mff_chitato.Menu.MenuActivity
 import com.example.mff_chitato.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {

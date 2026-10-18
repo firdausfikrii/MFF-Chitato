@@ -7,7 +7,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mff_chitato.AuthActivity
 import com.example.mff_chitato.Profile.ProfileActivity
-import com.example.mff_chitato.RengginangSabit.MenuActivity
+import com.example.mff_chitato.Menu.MenuActivity
 import com.example.mff_chitato.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
