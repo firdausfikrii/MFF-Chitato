@@ -1,10 +1,12 @@
-package com.example.mff_chitato
+package com.example.mff_chitato.Home
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.example.mff_chitato.AuthActivity
+import com.example.mff_chitato.Profile.ProfileActivity
 import com.example.mff_chitato.RengginangSabit.MenuActivity
 import com.example.mff_chitato.databinding.ActivityMainBinding
 

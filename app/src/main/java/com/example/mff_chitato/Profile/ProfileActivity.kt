@@ -1,4 +1,4 @@
-package com.example.mff_chitato
+package com.example.mff_chitato.Profile
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
