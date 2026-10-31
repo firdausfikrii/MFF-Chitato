@@ -7,8 +7,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.example.mff_chitato.Basket.BasketFragment
 import com.example.mff_chitato.Home.HomeFragment
+import com.example.mff_chitato.Location.LocationFragment
 import com.example.mff_chitato.Menu.MenuFragment
+import com.example.mff_chitato.Profile.ProfileFragment
 import com.example.mff_chitato.databinding.ActivityBaseBinding
 
 class BaseActivity : AppCompatActivity() {
@@ -35,15 +38,15 @@ class BaseActivity : AppCompatActivity() {
                     true
                 }
                 R.id.keranjang -> {
-                    Toast.makeText(this, "Basket Clicked", Toast.LENGTH_SHORT).show()
+                    replaceFragment(BasketFragment())
                     true
                 }
                 R.id.lokasi -> {
-                    Toast.makeText(this, "Location Clicked", Toast.LENGTH_SHORT).show()
+                    replaceFragment(LocationFragment())
                     true
                 }
                 R.id.account -> {
-                    Toast.makeText(this, "Account Clicked", Toast.LENGTH_SHORT).show()
+                    replaceFragment(ProfileFragment())
                     true
                 }
                 else -> false // return false jika item tidak ada yang di klik
