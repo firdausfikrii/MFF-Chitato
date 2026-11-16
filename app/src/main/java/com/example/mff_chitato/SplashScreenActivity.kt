@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.mff_chitato.Onboard.OnboardActivity
 import com.example.mff_chitato.databinding.ActivitySplashScreenBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -28,7 +29,7 @@ class SplashScreenActivity : AppCompatActivity() {
             val intent = if (isLogin) {
                 Intent(this@SplashScreenActivity, BaseActivity::class.java)
             } else {
-                Intent(this@SplashScreenActivity, AuthActivity::class.java)
+                Intent(this@SplashScreenActivity, OnboardActivity::class.java)
             }
             startActivity(intent)
             finish()

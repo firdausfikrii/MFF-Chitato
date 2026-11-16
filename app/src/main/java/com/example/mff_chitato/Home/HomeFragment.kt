@@ -3,39 +3,34 @@ package com.example.mff_chitato.Home
 import android.content.Context.MODE_PRIVATE
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import com.example.mff_chitato.AuthActivity
-import com.example.mff_chitato.Profile.ProfileActivity
 import com.example.mff_chitato.Menu.MenuActivity
+import com.example.mff_chitato.Profile.ProfileActivity
 import com.example.mff_chitato.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
         val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
-        binding.btnLihatMenu.setOnClickListener {
-            val intent = Intent(requireContext(), MenuActivity::class.java)
-            startActivity(intent)
-        }
 
-        binding.btnProfile.setOnClickListener {
-            val intent = Intent(requireContext(), ProfileActivity::class.java)
-            startActivity(intent)
-        }
-
+        // Tombol Logout
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle("Konfirmasi Logout")
@@ -56,5 +51,10 @@ class HomeFragment : Fragment() {
                 }
                 .show()
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
