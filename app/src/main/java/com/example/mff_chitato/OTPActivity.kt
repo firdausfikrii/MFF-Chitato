@@ -2,10 +2,15 @@ package com.example.mff_chitato
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.mff_chitato.Data.Api.SupabaseClient
+import com.example.mff_chitato.Data.Model.UserModel
 import com.example.mff_chitato.databinding.ActivityOtpactivityBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class OTPActivity : AppCompatActivity() {
 
@@ -23,14 +28,14 @@ class OTPActivity : AppCompatActivity() {
         val password = intent.getStringExtra("EXTRA_PASSWORD") ?: ""
 
         if (noHp.isNotEmpty()) {
-            binding.tvOtpInfo.text = "Gunakan nomor HP ($noHp) sebagai Kode OTP"
+            binding.tvOtpInfo.text = "Gunakan nomor HP Anda sebagai Kode OTP"
         }
 
         binding.btnVerify.setOnClickListener {
             val inputOtp = binding.etOTP.text.toString().trim()
 
             if (inputOtp.isNotEmpty() && inputOtp == noHp) {
-                // Simpan data pendaftaran ke SharedPreferences
+                // 1. Simpan data pendaftaran ke SharedPreferences
                 val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
                 val editor = sharedPref.edit()
                 editor.putString("nama", nama)
@@ -39,18 +44,23 @@ class OTPActivity : AppCompatActivity() {
                 editor.putString("password", password)
                 editor.apply()
 
-                MaterialAlertDialogBuilder(this)
-                    .setTitle("Verifikasi Berhasil")
-                    .setMessage("Data registrasi berhasil disimpan! Silakan login kembali dengan akun Anda.")
-                    .setPositiveButton("OK") { _, _ ->
-                        val intent = Intent(this, AuthActivity::class.java).apply {
-                            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-                        }
-                        startActivity(intent)
-                        finish()
+                // 2. Insert data pendaftaran ke Supabase Tabel 'users'
+                lifecycleScope.launch {
+                    try {
+                        val newUser = UserModel(
+                            nama = nama,
+                            noHp = noHp,
+                            username = username,
+                            password = password
+                        )
+                        SupabaseClient.apiService.registerUser(newUser)
+                        Toast.makeText(this@OTPActivity, "User berhasil didaftarkan!", Toast.LENGTH_SHORT).show()
+                    } catch (e: Exception) {
+                        // Jika Supabase URL belum diatur, data tetap tersimpan secara lokal
                     }
-                    .setCancelable(false)
-                    .show()
+
+                    showSuccessDialog()
+                }
             } else {
                 MaterialAlertDialogBuilder(this)
                     .setTitle("Verifikasi Gagal")
@@ -62,5 +72,20 @@ class OTPActivity : AppCompatActivity() {
                     .show()
             }
         }
+    }
+
+    private fun showSuccessDialog() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Verifikasi Berhasil")
+            .setMessage("Data registrasi berhasil disimpan! Silakan login kembali dengan akun Anda.")
+            .setPositiveButton("OK") { _, _ ->
+                val intent = Intent(this, AuthActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+                }
+                startActivity(intent)
+                finish()
+            }
+            .setCancelable(false)
+            .show()
     }
 }

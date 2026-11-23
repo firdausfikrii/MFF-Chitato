@@ -21,7 +21,6 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
 
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-        val username = sharedPref.getString("username", "Pengguna")
 
         binding.btnLihatMenu.setOnClickListener {
             val intent = Intent(this, MenuActivity::class.java)
@@ -39,7 +38,7 @@ class MainActivity : AppCompatActivity() {
                 .setMessage("Apakah Anda yakin ingin keluar?")
                 .setPositiveButton("Ya") { dialog, _ ->
                     val editor = sharedPref.edit()
-                    editor.clear()
+                    editor.remove("isLogin")
                     editor.apply()
 
                     dialog.dismiss()

@@ -9,12 +9,21 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mff_chitato.Adapter.LocationAdapter
+import com.example.mff_chitato.Data.Api.SupabaseClient
+import com.example.mff_chitato.Data.Model.LocationEntity
 import com.example.mff_chitato.databinding.FragmentLocationBinding
+import kotlinx.coroutines.launch
 
 class LocationFragment : Fragment() {
 
     private var _binding: FragmentLocationBinding? = null
     private val binding get() = _binding!!
+
+    private val locationList = mutableListOf<LocationEntity>()
+    private lateinit var adapter: LocationAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -28,41 +37,52 @@ class LocationFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 1. Bolu Tipoek (Pekanbaru, Riau)
-        binding.btnMap1.setOnClickListener {
-            openGoogleMapsLocation(
-                latitude = 0.4366203592198526,
-                longitude = 101.45759612866266,
-                label = "Bolu Tipoek Pekanbaru"
-            )
-        }
+        setupRecyclerView()
+        loadLocationsFromSupabase()
+    }
 
-        // 2. Bolu Menara B.B Sudirman (Pekanbaru, Riau)
-        binding.btnMap2.setOnClickListener {
-            openGoogleMapsLocation(
-                latitude = 0.48665215383690424,
-                longitude = 101.49437089555218,
-                label = "Bolu Menara B.B Pekanbaru"
-            )
-        }
+    private fun setupRecyclerView() {
+        adapter = LocationAdapter(
+            locationList = locationList,
+            onMapClick = { location ->
+                openGoogleMapsLocation(location.latitude, location.longitude, location.name)
+            }
+        )
+        binding.rvLocations.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvLocations.adapter = adapter
+    }
 
-        // 3. Mazaya Panam (Pekanbaru, Riau)
-        binding.btnMap3.setOnClickListener {
-            openGoogleMapsLocation(
-                latitude = 0.46409199254041006,
-                longitude = 101.39466326527481,
-                label = "Mazaya Panam Pekanbaru"
-            )
+    private fun loadLocationsFromSupabase() {
+        lifecycleScope.launch {
+            try {
+                val items = SupabaseClient.apiService.getLocations()
+                locationList.clear()
+                if (items.isNotEmpty()) {
+                    locationList.addAll(items)
+                } else {
+                    loadDefaultLocations()
+                }
+            } catch (e: Exception) {
+                if (locationList.isEmpty()) {
+                    loadDefaultLocations()
+                }
+            }
+            adapter.notifyDataSetChanged()
         }
     }
 
-    /**
-     * Membuka Google Maps Intent dengan titik koordinat asli (Latitude, Longitude) dan Label Nama Outlet.
-     * Mengikuti panduan resmi Google Maps Intents:
-     * https://developer.android.com/guide/components/google-maps-intents
-     */
+    private fun loadDefaultLocations() {
+        locationList.clear()
+        locationList.addAll(
+            listOf(
+                LocationEntity(id = 1, name = "1. Bolu Tipoek", address = "Jl. HR. Soebrantas No. 12, Panam, Pekanbaru", hours = "08.00 - 22.00 WIB", latitude = 0.436620, longitude = 101.457596),
+                LocationEntity(id = 2, name = "2. Bolu Menara B.B", address = "Jl. Jend. Sudirman No. 88, Pekanbaru", hours = "07.30 - 21.30 WIB", latitude = 0.486652, longitude = 101.494370),
+                LocationEntity(id = 3, name = "3. Mazaya Panam", address = "Jl. Tabek Gadang No. 45, Panam, Pekanbaru", hours = "08.00 - 21.00 WIB", latitude = 0.464091, longitude = 101.394663)
+            )
+        )
+    }
+
     private fun openGoogleMapsLocation(latitude: Double, longitude: Double, label: String) {
-        // Format URI Google Maps Intent: geo:latitude,longitude?q=latitude,longitude(label)
         val geoUriString = "geo:$latitude,$longitude?q=$latitude,$longitude(" + Uri.encode(label) + ")"
         val mapIntent = Intent(Intent.ACTION_VIEW, geoUriString.toUri())
         mapIntent.setPackage("com.google.android.apps.maps")
@@ -70,7 +90,6 @@ class LocationFragment : Fragment() {
         try {
             startActivity(mapIntent)
         } catch (e: Exception) {
-            // Fallback jika aplikasi Google Maps tidak terpasang, buka lewat browser
             val webUriString = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude"
             val webIntent = Intent(Intent.ACTION_VIEW, webUriString.toUri())
             try {

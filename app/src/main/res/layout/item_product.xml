@@ -49,15 +49,6 @@
             android:textStyle="bold"
             tools:text="Rp25.000" />
 
-        <TextView
-            android:id="@+id/tvProductRating"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/gold"
-            android:textSize="12sp"
-            tools:text="★★★★★ 4.8" />
-
         <Button
             android:id="@+id/btnDetail"
             android:layout_width="match_parent"
