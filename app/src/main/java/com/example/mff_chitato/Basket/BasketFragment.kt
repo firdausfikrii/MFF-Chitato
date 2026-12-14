@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mff_chitato.Adapter.OrderAdapter
 import com.example.mff_chitato.Data.Api.SupabaseClient
 import com.example.mff_chitato.Data.Model.OrderEntity
+import com.example.mff_chitato.R
 import com.example.mff_chitato.databinding.FragmentBasketBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
@@ -46,7 +47,11 @@ class BasketFragment : Fragment() {
 
         binding.btnCheckout.setOnClickListener {
             if (orderList.isNotEmpty()) {
-                Toast.makeText(requireContext(), "Pesanan Berhasil Diproses!", Toast.LENGTH_SHORT).show()
+                val subtotal = getCalculatedSubtotal()
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, CheckoutFragment.newInstance(subtotal))
+                    .addToBackStack(null)
+                    .commit()
             } else {
                 Toast.makeText(requireContext(), "Keranjang Anda masih kosong!", Toast.LENGTH_SHORT).show()
             }
@@ -68,7 +73,6 @@ class BasketFragment : Fragment() {
         binding.rvOrderList.adapter = adapter
     }
 
-    // 2. READ: Mengambil Daftar Pesanan Pengguna Aktif dari Supabase
     private fun loadOrdersFromSupabase() {
         val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
         val activeUsername = sharedPref.getString("username", "Guest") ?: "Guest"
@@ -79,36 +83,27 @@ class BasketFragment : Fragment() {
                 orderList.clear()
                 if (ordersFromSupabase.isNotEmpty()) {
                     orderList.addAll(ordersFromSupabase)
-                } else {
-                    loadDefaultOrders(activeUsername)
                 }
             } catch (e: Exception) {
-                if (orderList.isEmpty()) {
-                    loadDefaultOrders(activeUsername)
-                }
+                // Jangan isi data dummy default jika kosong/offline
             }
             adapter.notifyDataSetChanged()
             updatePaymentSummary()
         }
     }
 
-    private fun loadDefaultOrders(username: String) {
-        orderList.clear()
-        orderList.addAll(
-            listOf(
-                OrderEntity(id = 1, userUsername = username, productName = "Rengginang Original", quantity = 1, totalPrice = "Rp25.000", status = "Diproses", imageUrl = "product_original"),
-                OrderEntity(id = 2, userUsername = username, productName = "Rengginang Pedas", quantity = 2, totalPrice = "Rp28.000", status = "Diproses", imageUrl = "product_pedas")
-            )
-        )
-    }
-
-    private fun updatePaymentSummary() {
+    private fun getCalculatedSubtotal(): Int {
         var subtotal = 0
         for (order in orderList) {
             val digitsOnly = order.totalPrice.replace("[^0-9]".toRegex(), "")
-            val unitPrice = digitsOnly.toIntOrNull() ?: 25000
+            val unitPrice = digitsOnly.toIntOrNull() ?: 24000
             subtotal += (unitPrice * order.quantity)
         }
+        return subtotal
+    }
+
+    private fun updatePaymentSummary() {
+        val subtotal = getCalculatedSubtotal()
         val shipping = if (orderList.isNotEmpty()) 10000 else 0
         val total = subtotal + shipping
 
@@ -117,7 +112,6 @@ class BasketFragment : Fragment() {
         binding.tvTotalPayment.text = formatter.format(total).replace(",00", "")
     }
 
-    // 3. UPDATE: Edit Kuantitas Pesanan
     private fun showEditOrderDialog(order: OrderEntity) {
         val context = requireContext()
         val layout = LinearLayout(context).apply {
@@ -158,17 +152,16 @@ class BasketFragment : Fragment() {
             .show()
     }
 
-    // 4. DELETE: Hapus Pesanan
     private fun showDeleteOrderDialog(order: OrderEntity) {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Hapus Item Pesanan")
-            .setMessage("Apakah Anda yakin ingin menghapus ${order.productName} dari Supabase?")
+            .setMessage("Apakah Anda yakin ingin menghapus ${order.productName} dari Keranjang?")
             .setPositiveButton("Hapus") { _, _ ->
                 lifecycleScope.launch {
                     try {
                         val idFilter = "eq.${order.id ?: 1}"
                         SupabaseClient.apiService.deleteOrder(idFilter)
-                        Toast.makeText(requireContext(), "Item dihapus dari Supabase!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), "Item dihapus dari Keranjang!", Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         orderList.remove(order)
                     }

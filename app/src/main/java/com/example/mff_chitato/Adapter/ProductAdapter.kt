@@ -1,5 +1,8 @@
 package com.example.mff_chitato.Adapter
 
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -7,6 +10,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mff_chitato.Data.Model.ProductEntity
 import com.example.mff_chitato.R
 import com.example.mff_chitato.databinding.ItemProductBinding
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ProductAdapter(
     private val productList: List<ProductEntity>,
@@ -34,14 +41,24 @@ class ProductAdapter(
             tvProductName.text = item.name
             tvProductPrice.text = item.price
 
-            // MEMUAT FOTO LOKAL (Penyimpanan Galeri HP / Drawable Lokal)
             val imgUrl = item.imageUrl
             if (!imgUrl.isNullOrEmpty()) {
                 if (imgUrl.startsWith("content://") || imgUrl.startsWith("file://")) {
-                    try {
-                        imgProduct.setImageURI(Uri.parse(imgUrl))
-                    } catch (e: Exception) {
-                        imgProduct.setImageResource(R.drawable.product_detail)
+                    holder.itemView.tag = imgUrl
+                    imgProduct.setImageResource(R.drawable.product_detail)
+
+                    val uri = Uri.parse(imgUrl)
+                    CoroutineScope(Dispatchers.IO).launch {
+                        val bitmap = decodeSampledBitmapFromUri(context, uri, 300, 300)
+                        withContext(Dispatchers.Main) {
+                            if (holder.itemView.tag == imgUrl) {
+                                if (bitmap != null) {
+                                    imgProduct.setImageBitmap(bitmap)
+                                } else {
+                                    imgProduct.setImageResource(R.drawable.product_detail)
+                                }
+                            }
+                        }
                     }
                 } else {
                     val resId = context.resources.getIdentifier(imgUrl, "drawable", context.packageName)
@@ -72,6 +89,38 @@ class ProductAdapter(
                 true
             }
         }
+    }
+
+    private fun decodeSampledBitmapFromUri(context: Context, uri: Uri, reqWidth: Int, reqHeight: Int): Bitmap? {
+        return try {
+            val options = BitmapFactory.Options().apply {
+                inJustDecodeBounds = true
+            }
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, options)
+            }
+            options.inSampleSize = calculateInSampleSize(options, reqWidth, reqHeight)
+            options.inJustDecodeBounds = false
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, options)
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun calculateInSampleSize(options: BitmapFactory.Options, reqWidth: Int, reqHeight: Int): Int {
+        val height: Int = options.outHeight
+        val width: Int = options.outWidth
+        var inSampleSize = 1
+        if (height > reqHeight || width > reqWidth) {
+            val halfHeight: Int = height / 2
+            val halfWidth: Int = width / 2
+            while (halfHeight / inSampleSize >= reqHeight && halfWidth / inSampleSize >= reqWidth) {
+                inSampleSize *= 2
+            }
+        }
+        return inSampleSize
     }
 
     private fun getDefaultDrawable(name: String): Int {

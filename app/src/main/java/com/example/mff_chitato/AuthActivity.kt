@@ -57,8 +57,7 @@ class AuthActivity : AppCompatActivity() {
                 val savedUsername = sharedPref.getString("username", null)
                 val savedPassword = sharedPref.getString("password", null)
 
-                val isRule1Valid = (username == password)
-                val isRule2Valid = (!savedUsername.isNullOrEmpty() &&
+                val isLocalValid = (!savedUsername.isNullOrEmpty() &&
                         !savedPassword.isNullOrEmpty() &&
                         username == savedUsername &&
                         password == savedPassword)
@@ -77,7 +76,7 @@ class AuthActivity : AppCompatActivity() {
                     // Fallback jika offline
                 }
 
-                if (isRule1Valid || isRule2Valid || isSupabaseValid) {
+                if (isLocalValid || isSupabaseValid) {
                     editor.putBoolean("isLogin", true)
                     editor.putString("role", "user")
                     editor.putString("username", username)

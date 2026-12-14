@@ -1,7 +1,19 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.MFFChitato" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/gold</item>
+        <item name="colorSecondary">@color/gold</item>
+        <item name="android:statusBarColor">@color/green_primary</item>
+        <item name="materialAlertDialogTheme">@style/CustomAlertDialogThemeNight</item>
+    </style>
+
+    <style name="CustomAlertDialogThemeNight" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="buttonBarPositiveButtonStyle">@style/CustomDialogButtonNight</item>
+        <item name="buttonBarNegativeButtonStyle">@style/CustomDialogButtonNight</item>
+        <item name="buttonBarNeutralButtonStyle">@style/CustomDialogButtonNight</item>
+    </style>
+
+    <style name="CustomDialogButtonNight" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/gold</item>
     </style>
 </resources>

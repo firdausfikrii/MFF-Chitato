@@ -122,22 +122,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:layout_marginBottom="24dp"
                 android:nestedScrollingEnabled="false"
                 tools:itemCount="4"
                 tools:listitem="@layout/item_product" />
-
-            <!-- Action Buttons: Tombol Logout -->
-            <Button
-                android:id="@+id/btnLogout"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="24dp"
-                android:text="Logout"
-                android:textColor="#C62828"
-                android:textSize="15sp"
-                app:strokeColor="#C62828" />
 
         </LinearLayout>
 
