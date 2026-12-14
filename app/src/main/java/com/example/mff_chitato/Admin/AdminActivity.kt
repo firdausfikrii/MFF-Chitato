@@ -37,7 +37,7 @@ class AdminActivity : AppCompatActivity() {
     private var selectedImageUriString: String? = null
     private var tvSelectedImageStatus: TextView? = null
 
-    // ActivityResultLauncher untuk memilih foto dari penyimpanan lokal/galeri HP
+    // ActivityResultLauncher untuk memilih foto dari galeri HP
     private val pickImageLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
@@ -51,8 +51,22 @@ class AdminActivity : AppCompatActivity() {
                 // permission default
             }
             selectedImageUriString = uri.toString()
-            tvSelectedImageStatus?.text = "Foto Terpilih dari Galeri Lokal"
-            Toast.makeText(this, "Foto lokal berhasil dipilih!", Toast.LENGTH_SHORT).show()
+            tvSelectedImageStatus?.text = "Foto Galeri Terpilih"
+            Toast.makeText(this, "Foto galeri berhasil dipilih!", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // ActivityResultLauncher untuk mengambil foto langsung dari CameraX
+    private val cameraCaptureLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val uriStr = result.data?.getStringExtra("captured_image_uri")
+            if (uriStr != null) {
+                selectedImageUriString = uriStr
+                tvSelectedImageStatus?.text = "Foto Kamera Terpilih"
+                Toast.makeText(this, "Foto kamera berhasil diambil!", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -177,6 +191,7 @@ class AdminActivity : AppCompatActivity() {
 
             val adapter = LocationAdapter(
                 locationList = locationList,
+                isAdmin = true,
                 onMapClick = { location ->
                     showLocationOptionsDialog(location)
                 }
@@ -185,7 +200,7 @@ class AdminActivity : AppCompatActivity() {
         }
     }
 
-    // FORM DIALOG: TAMBAH PRODUK + PEMILIHAN FOTO DARI PENYIMPANAN LOKAL
+    // FORM DIALOG: TAMBAH PRODUK + PEMILIHAN FOTO (GALERI / KAMERA)
     private fun showAddProductDialog() {
         selectedImageUriString = null
 
@@ -206,9 +221,16 @@ class AdminActivity : AppCompatActivity() {
         tvSelectedImageStatus = tvStatus
 
         val btnPickImage = Button(this).apply {
-            text = "Pilih Foto dari Galeri HP"
+            text = "Pilih Foto dari Galeri"
             setOnClickListener {
                 pickImageLauncher.launch("image/*")
+            }
+        }
+
+        val btnCapturePhoto = Button(this).apply {
+            text = "Ambil Foto via Kamera (CameraX)"
+            setOnClickListener {
+                cameraCaptureLauncher.launch(Intent(this@AdminActivity, CameraCaptureActivity::class.java))
             }
         }
 
@@ -217,6 +239,7 @@ class AdminActivity : AppCompatActivity() {
         layout.addView(etDesc)
         layout.addView(tvStatus)
         layout.addView(btnPickImage)
+        layout.addView(btnCapturePhoto)
 
         MaterialAlertDialogBuilder(this)
             .setTitle("Tambah Produk")
@@ -264,7 +287,7 @@ class AdminActivity : AppCompatActivity() {
             .show()
     }
 
-    // FORM DIALOG: EDIT PRODUK + PEMILIHAN FOTO DARI PENYIMPANAN LOKAL
+    // FORM DIALOG: EDIT PRODUK + PEMILIHAN FOTO (GALERI / KAMERA)
     private fun showEditProductDialog(product: ProductEntity) {
         selectedImageUriString = product.imageUrl
 
@@ -285,9 +308,16 @@ class AdminActivity : AppCompatActivity() {
         tvSelectedImageStatus = tvStatus
 
         val btnPickImage = Button(this).apply {
-            text = "Ubah Foto dari Galeri HP"
+            text = "Ubah Foto dari Galeri"
             setOnClickListener {
                 pickImageLauncher.launch("image/*")
+            }
+        }
+
+        val btnCapturePhoto = Button(this).apply {
+            text = "Ambil Foto via Kamera (CameraX)"
+            setOnClickListener {
+                cameraCaptureLauncher.launch(Intent(this@AdminActivity, CameraCaptureActivity::class.java))
             }
         }
 
@@ -296,6 +326,7 @@ class AdminActivity : AppCompatActivity() {
         layout.addView(etDesc)
         layout.addView(tvStatus)
         layout.addView(btnPickImage)
+        layout.addView(btnCapturePhoto)
 
         MaterialAlertDialogBuilder(this)
             .setTitle("Edit Produk (${product.name})")

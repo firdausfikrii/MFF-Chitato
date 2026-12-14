@@ -8,6 +8,7 @@ import com.example.mff_chitato.databinding.ItemLocationBinding
 
 class LocationAdapter(
     private val locationList: List<LocationEntity>,
+    private val isAdmin: Boolean = false,
     private val onMapClick: (LocationEntity) -> Unit
 ) : RecyclerView.Adapter<LocationAdapter.LocationViewHolder>() {
 
@@ -27,6 +28,12 @@ class LocationAdapter(
             tvLocationName.text = item.name
             tvLocationAddress.text = "📍 ${item.address}"
             tvLocationHours.text = "🕒 ${item.hours}"
+
+            if (isAdmin) {
+                btnMapAction.text = "Kelola / Hapus Lokasi"
+            } else {
+                btnMapAction.text = "Petunjuk Arah"
+            }
 
             btnMapAction.setOnClickListener {
                 onMapClick(item)
