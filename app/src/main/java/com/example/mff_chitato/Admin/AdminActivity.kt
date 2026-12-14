@@ -27,6 +27,7 @@ import com.example.mff_chitato.Data.Model.ProductEntity
 import com.example.mff_chitato.Menu.DetailActivity
 import com.example.mff_chitato.databinding.ActivityAdminBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.launch
 
 class AdminActivity : AppCompatActivity() {
@@ -90,15 +91,16 @@ class AdminActivity : AppCompatActivity() {
 
         loadProductsTab()
 
-        binding.btnTabProducts.setOnClickListener {
-            isProductTab = true
-            loadProductsTab()
-        }
+        binding.tabAdmin.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                isProductTab = tab.position == 0
+                if (isProductTab) loadProductsTab() else loadLocationsTab()
+            }
 
-        binding.btnTabLocations.setOnClickListener {
-            isProductTab = false
-            loadLocationsTab()
-        }
+            override fun onTabUnselected(tab: TabLayout.Tab) {}
+
+            override fun onTabReselected(tab: TabLayout.Tab) {}
+        })
 
         binding.btnAddAdminItem.setOnClickListener {
             if (isProductTab) {

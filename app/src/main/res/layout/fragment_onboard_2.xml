@@ -34,7 +34,7 @@
         android:layout_marginTop="12dp"
         android:gravity="center"
         android:lineSpacingExtra="4dp"
-        android:text="Tersedia berbagai pilihan varian rasa khas mulai dari Original, Pedas Gurih, Terasi Spesial, hingga Keju."
+        android:text="Tersedia berbagai pilihan varian rasa: Original, Bawang, Rawit, Udang, dan Cumi."
         android:textColor="@color/text_secondary"
         android:textSize="14sp" />
 

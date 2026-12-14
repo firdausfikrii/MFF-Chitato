@@ -3,7 +3,6 @@ package com.example.mff_chitato.Menu
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -14,6 +13,7 @@ import com.example.mff_chitato.Data.Api.SupabaseClient
 import com.example.mff_chitato.Data.Model.OrderEntity
 import com.example.mff_chitato.R
 import com.example.mff_chitato.databinding.ActivityDetailBinding
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 class DetailActivity : AppCompatActivity() {
@@ -79,6 +79,9 @@ class DetailActivity : AppCompatActivity() {
         binding.btnTambah.setOnClickListener {
             val activeUsername = sharedPref.getString("username", "Guest") ?: "Guest"
 
+            // Cegah tombol diklik dua kali selagi pesanan masih disimpan
+            binding.btnTambah.isEnabled = false
+
             lifecycleScope.launch {
                 try {
                     val userOrders = SupabaseClient.apiService.getOrdersByUser("eq.$activeUsername")
@@ -90,7 +93,7 @@ class DetailActivity : AppCompatActivity() {
                         val idFilter = "eq.${existingOrder.id ?: 1}"
                         val updateData = mapOf("quantity" to newQty.toString())
                         SupabaseClient.apiService.updateOrder(idFilter, updateData)
-                        Toast.makeText(this@DetailActivity, "Jumlah $namaProduk bertambah menjadi $newQty di Keranjang!", Toast.LENGTH_SHORT).show()
+                        tampilkanSnackbarBerhasil("Jumlah $namaProduk bertambah menjadi $newQty di Keranjang!")
                     } else {
                         // PRODUK BELUM ADA DI KERANJANG ➔ BUAT PESANAN BARU
                         val newOrder = OrderEntity(
@@ -102,14 +105,21 @@ class DetailActivity : AppCompatActivity() {
                             imageUrl = fotoProduk
                         )
                         SupabaseClient.apiService.addOrder(newOrder)
-                        Toast.makeText(this@DetailActivity, "$namaProduk ditambahkan ke Keranjang", Toast.LENGTH_SHORT).show()
+                        tampilkanSnackbarBerhasil("$namaProduk ditambahkan ke Keranjang")
                     }
                 } catch (e: Exception) {
-                    Toast.makeText(this@DetailActivity, "$namaProduk ditambahkan ke Keranjang!", Toast.LENGTH_SHORT).show()
+                    Snackbar.make(binding.root, "Gagal menambahkan $namaProduk. Periksa koneksi Anda.", Snackbar.LENGTH_LONG).show()
                 }
-                finish()
+                binding.btnTambah.isEnabled = true
             }
         }
+    }
+
+    // Snackbar tetap tampil sampai pengguna menekan OK, lalu kembali ke halaman sebelumnya
+    private fun tampilkanSnackbarBerhasil(pesan: String) {
+        Snackbar.make(binding.root, pesan, Snackbar.LENGTH_INDEFINITE)
+            .setAction("OK") { finish() }
+            .show()
     }
 
     private fun getDefaultDrawable(nama: String): Int {

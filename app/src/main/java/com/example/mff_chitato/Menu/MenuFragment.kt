@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
@@ -22,6 +24,9 @@ class MenuFragment : Fragment() {
     private val productList = mutableListOf<ProductEntity>()
     private lateinit var adapter: ProductAdapter
 
+    // null = urutan asli, true = harga termurah dulu, false = harga termahal dulu
+    private var urutTermurah: Boolean? = null
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -34,7 +39,41 @@ class MenuFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
+        setupOptionMenu()
         loadProductsFromSupabase()
+    }
+
+    private fun setupOptionMenu() {
+        binding.toolbar.inflateMenu(R.menu.menu_produk)
+        // Ikon titik tiga dibuat putih agar terlihat di toolbar hijau
+        binding.toolbar.overflowIcon?.mutate()?.setTint(ContextCompat.getColor(requireContext(), R.color.white))
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.action_sort_termurah -> {
+                    urutTermurah = true
+                    urutkanProduk()
+                    true
+                }
+                R.id.action_sort_termahal -> {
+                    urutTermurah = false
+                    urutkanProduk()
+                    true
+                }
+                R.id.action_refresh -> {
+                    loadProductsFromSupabase(dariMenu = true)
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun urutkanProduk() {
+        val termurah = urutTermurah ?: return
+        // Harga disimpan sebagai teks ("Rp24.000"), jadi ambil angkanya saja
+        val harga = { p: ProductEntity -> p.price.filter { it.isDigit() }.toLongOrNull() ?: 0L }
+        if (termurah) productList.sortBy(harga) else productList.sortByDescending(harga)
+        adapter.notifyDataSetChanged()
     }
 
     private fun setupRecyclerView() {
@@ -54,8 +93,9 @@ class MenuFragment : Fragment() {
         binding.rvMenuList.adapter = adapter
     }
 
-    private fun loadProductsFromSupabase() {
+    private fun loadProductsFromSupabase(dariMenu: Boolean = false) {
         lifecycleScope.launch {
+            var berhasil = true
             try {
                 val itemsFromSupabase = SupabaseClient.apiService.getProducts()
                 productList.clear()
@@ -65,11 +105,17 @@ class MenuFragment : Fragment() {
                     loadDefaultProducts()
                 }
             } catch (e: Exception) {
+                berhasil = false
                 if (productList.isEmpty()) {
                     loadDefaultProducts()
                 }
             }
+            urutkanProduk()
             adapter.notifyDataSetChanged()
+            if (dariMenu) {
+                val pesan = if (berhasil) "Menu sudah diperbarui" else "Gagal memuat ulang menu"
+                context?.let { Toast.makeText(it, pesan, Toast.LENGTH_SHORT).show() }
+            }
         }
     }
 

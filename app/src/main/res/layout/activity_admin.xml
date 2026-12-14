@@ -87,41 +87,31 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Toggle Segment Buttons: Products vs Locations -->
-            <LinearLayout
+            <!-- TabLayout: Kelola Produk vs Kelola Lokasi -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabAdmin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:orientation="horizontal">
+                android:background="@android:color/transparent"
+                app:tabGravity="fill"
+                app:tabMode="fixed"
+                app:tabIndicatorColor="@color/green_primary"
+                app:tabTextAppearance="@style/TextAppearance.App.Tab"
+                app:tabTextColor="@color/text_secondary"
+                app:tabSelectedTextColor="@color/green_primary">
 
-                <Button
-                    android:fontFamily="@font/inter"
-                    android:id="@+id/btnTabProducts"
-                    android:layout_width="0dp"
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:backgroundTint="@color/green_primary"
-                    android:text="Kelola Produk"
-                    android:textColor="@color/white"
-                    android:textSize="14sp"
-                    app:cornerRadius="10dp" />
+                    android:text="Kelola Produk" />
 
-                <Button
-                    android:fontFamily="@font/inter"
-                    android:id="@+id/btnTabLocations"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:text="Kelola Lokasi"
-                    android:textColor="@color/green_primary"
-                    android:textSize="14sp"
-                    app:cornerRadius="10dp"
-                    app:strokeColor="@color/green_primary" />
+                    android:text="Kelola Lokasi" />
 
-            </LinearLayout>
+            </com.google.android.material.tabs.TabLayout>
 
             <!-- Header Title & Add Button -->
             <LinearLayout
