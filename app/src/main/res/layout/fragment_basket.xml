@@ -13,6 +13,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbarBasket"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -47,6 +48,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:fontFamily="@font/fraunces"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Daftar Pesanan"
@@ -55,6 +57,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -78,6 +81,7 @@
 
             <!-- Payment Summary Card -->
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -108,6 +112,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -116,6 +121,7 @@
                             android:textSize="14sp" />
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:id="@+id/tvSubtotal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -133,6 +139,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -141,6 +148,7 @@
                             android:textSize="14sp" />
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Rp10.000"
@@ -162,6 +170,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -171,6 +180,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:id="@+id/tvTotalPayment"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -187,6 +197,7 @@
 
             <!-- Checkout Button -->
             <Button
+                android:fontFamily="@font/inter"
                 android:id="@+id/btnCheckout"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"

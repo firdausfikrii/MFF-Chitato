@@ -24,6 +24,12 @@ interface SupabaseApiService {
         @Query("username") usernameFilter: String
     ): List<UserModel>
 
+    @PATCH("rest/v1/users")
+    suspend fun updateUser(
+        @Query("username") usernameFilter: String,
+        @Body userData: Map<String, String>
+    ): List<UserModel>
+
 
     // =========================================
     // 2. TABEL PRODUCTS (CRUD Katalog Produk)

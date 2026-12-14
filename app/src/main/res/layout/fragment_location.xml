@@ -13,6 +13,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbarLocation"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -35,6 +36,7 @@
             android:padding="20dp">
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Lokasi Outlet Mitra"
@@ -43,15 +45,17 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Pekanbaru, Riau"
                 android:textColor="@color/text_primary"
-                android:textSize="22sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"

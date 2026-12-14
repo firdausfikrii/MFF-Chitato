@@ -1,6 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.MFFChitato" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
         <item name="colorPrimary">@color/green_primary</item>
         <item name="colorSecondary">@color/gold</item>
         <item name="android:statusBarColor">@color/green_primary</item>
@@ -14,6 +16,8 @@
     </style>
 
     <style name="CustomDialogButtonLight" parent="Widget.Material3.Button.TextButton">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
         <item name="android:textColor">@color/green_primary</item>
     </style>
 

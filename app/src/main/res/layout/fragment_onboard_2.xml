@@ -10,22 +10,25 @@
     tools:context=".Onboard.Onboard2Fragment">
 
     <ImageView
-        android:layout_width="200dp"
-        android:layout_height="200dp"
+        android:layout_width="225dp"
+        android:layout_height="300dp"
         android:contentDescription="Onboard 2"
-        android:src="@drawable/product_pedas" />
+        android:scaleType="centerCrop"
+        android:src="@drawable/onboard_varian" />
 
     <TextView
+        android:fontFamily="@font/fraunces"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:gravity="center"
         android:text="Aneka Varian Rasa Pilihan"
         android:textColor="@color/text_primary"
-        android:textSize="24sp"
+        android:textSize="32sp"
         android:textStyle="bold" />
 
     <TextView
+        android:fontFamily="@font/inter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -33,6 +36,6 @@
         android:lineSpacingExtra="4dp"
         android:text="Tersedia berbagai pilihan varian rasa khas mulai dari Original, Pedas Gurih, Terasi Spesial, hingga Keju."
         android:textColor="@color/text_secondary"
-        android:textSize="15sp" />
+        android:textSize="14sp" />
 
 </LinearLayout>

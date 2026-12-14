@@ -32,6 +32,7 @@
                 app:tint="@color/green_primary" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/tvLocationName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -43,6 +44,7 @@
                 tools:text="Bolu Tipoek Panam" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_edit_text"
@@ -56,6 +58,7 @@
         </LinearLayout>
 
         <TextView
+            android:fontFamily="@font/inter"
             android:id="@+id/tvLocationAddress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -65,6 +68,7 @@
             tools:text="📍 Jl. HR. Soebrantas No. 12, Panam, Pekanbaru, Riau" />
 
         <TextView
+            android:fontFamily="@font/inter"
             android:id="@+id/tvLocationHours"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -74,6 +78,7 @@
             tools:text="🕒 08.00 - 22.00 WIB" />
 
         <Button
+            android:fontFamily="@font/inter"
             android:id="@+id/btnMapAction"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"

@@ -14,6 +14,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -51,6 +52,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Cita Rasa Tradisional Nusantara"
@@ -59,21 +61,23 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Rengginang Gurih, Renyah, dan Autentik"
                 android:textColor="@color/text_primary"
-                android:textSize="27sp"
+                android:textSize="32sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="Nikmati rengginang tradisional dengan cita rasa khas yang cocok untuk menemani setiap momen."
                 android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -94,25 +98,29 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="Kenapa Rengginang Sabit?"
                 android:textColor="@color/text_primary"
-                android:textSize="21sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:lineSpacingExtra="6dp"
                 android:text="✓  Renyah dan gurih&#10;✓  Dibuat dengan cita rasa tradisional&#10;✓  Cocok untuk camilan keluarga"
                 android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <!-- Action Buttons -->
             <Button
+                android:fontFamily="@font/inter"
+                android:textStyle="bold"
                 android:id="@+id/btnLihatMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -123,6 +131,8 @@
                 android:textSize="16sp" />
 
             <Button
+                android:fontFamily="@font/inter"
+                android:textStyle="bold"
                 android:id="@+id/btnProfile"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
@@ -134,6 +144,8 @@
                 app:strokeColor="@color/green_primary" />
 
             <Button
+                android:fontFamily="@font/inter"
+                android:textStyle="bold"
                 android:id="@+id/btnLogout"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"

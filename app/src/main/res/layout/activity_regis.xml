@@ -24,15 +24,17 @@
             android:src="@drawable/logo" />
 
         <TextView
+            android:fontFamily="@font/fraunces"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Registrasi Akun"
             android:textColor="@color/text_primary"
-            android:textSize="26sp"
+            android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextView
+            android:fontFamily="@font/inter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -57,6 +59,7 @@
                 android:padding="20dp">
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Nama"
@@ -65,6 +68,7 @@
                     android:textStyle="bold" />
 
                 <EditText
+                    android:fontFamily="@font/inter"
                     android:id="@+id/etNama"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
@@ -78,6 +82,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -87,6 +92,7 @@
                     android:textStyle="bold" />
 
                 <EditText
+                    android:fontFamily="@font/inter"
                     android:id="@+id/etNoHP"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
@@ -100,6 +106,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -109,6 +116,7 @@
                     android:textStyle="bold" />
 
                 <EditText
+                    android:fontFamily="@font/inter"
                     android:id="@+id/etUsername"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
@@ -122,6 +130,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -131,6 +140,7 @@
                     android:textStyle="bold" />
 
                 <EditText
+                    android:fontFamily="@font/inter"
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
@@ -144,6 +154,7 @@
                     android:textSize="15sp" />
 
                 <Button
+                    android:fontFamily="@font/inter"
                     android:id="@+id/btnRegister"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
@@ -156,6 +167,7 @@
                     app:cornerRadius="10dp" />
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:id="@+id/tvLogin"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

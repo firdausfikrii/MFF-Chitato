@@ -32,6 +32,7 @@
         app:selectedDotColor="@color/green_primary" />
 
     <Button
+        android:fontFamily="@font/inter"
         android:id="@+id/btnSkip"
         style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
@@ -45,6 +46,7 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
+        android:fontFamily="@font/inter"
         android:id="@+id/btnNext"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

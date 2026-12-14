@@ -13,6 +13,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -44,6 +45,7 @@
                 android:padding="20dp">
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Cita Rasa Tradisional Nusantara"
@@ -52,15 +54,17 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:fontFamily="@font/fraunces"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="Rengginang Gurih &amp; Renyah"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
+                    android:textSize="32sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
@@ -90,6 +94,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -99,6 +104,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -109,6 +115,7 @@
 
             <!-- 2. GRID RECYCLERVIEW: Disesuaikan Dinamis dengan Produk Supabase -->
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"

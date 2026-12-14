@@ -77,6 +77,9 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".Profile.WebViewActivity"
+            android:exported="false" />
+        <activity
             android:name=".RegisActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

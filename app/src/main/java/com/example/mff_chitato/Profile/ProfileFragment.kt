@@ -59,6 +59,11 @@ class ProfileFragment : Fragment() {
                 .commit()
         }
 
+        // Menu: Website toko (WebView)
+        binding.btnMenuWebsite.setOnClickListener {
+            startActivity(Intent(requireContext(), WebViewActivity::class.java))
+        }
+
         // Menu 4: Logout
         binding.btnMenuLogout.setOnClickListener {
             showLogoutDialog()
