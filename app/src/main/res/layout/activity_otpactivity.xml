@@ -24,15 +24,17 @@
             android:src="@drawable/logo" />
 
         <TextView
+            android:fontFamily="@font/fraunces"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Verifikasi OTP"
             android:textColor="@color/text_primary"
-            android:textSize="26sp"
+            android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextView
+            android:fontFamily="@font/inter"
             android:id="@+id/tvOtpInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -59,6 +61,7 @@
                 android:padding="20dp">
 
                 <TextView
+                    android:fontFamily="@font/inter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Kode OTP"
@@ -67,6 +70,7 @@
                     android:textStyle="bold" />
 
                 <EditText
+                    android:fontFamily="@font/inter"
                     android:id="@+id/etOTP"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
@@ -80,6 +84,7 @@
                     android:textSize="15sp" />
 
                 <Button
+                    android:fontFamily="@font/inter"
                     android:id="@+id/btnVerify"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"

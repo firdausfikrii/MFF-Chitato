@@ -7,7 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.example.mff_chitato.Data.Api.SupabaseClient
 import com.example.mff_chitato.databinding.FragmentEditProfileBinding
+import kotlinx.coroutines.launch
 
 class EditProfileFragment : Fragment() {
 
@@ -37,6 +40,29 @@ class EditProfileFragment : Fragment() {
         binding.etEditUsername.setText(currentUsername)
         binding.etEditPassword.setText(currentPassword)
 
+        // Username dipakai sebagai kunci data di Supabase, jadi tidak bisa diubah
+        binding.etEditUsername.isEnabled = false
+
+        // Ambil data akun yang sedang login dari Supabase sebelum boleh disimpan
+        binding.btnSimpanProfile.isEnabled = false
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val user = SupabaseClient.apiService
+                    .getUserByUsername("eq.$currentUsername")
+                    .firstOrNull()
+                if (user != null) {
+                    binding.etEditNama.setText(user.nama)
+                    binding.etEditNoHp.setText(user.noHp)
+                    binding.etEditPassword.setText(user.password)
+                    binding.btnSimpanProfile.isEnabled = true
+                } else {
+                    Toast.makeText(requireContext(), "Akun tidak ditemukan di server", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Gagal memuat data, periksa koneksi internet", Toast.LENGTH_SHORT).show()
+            }
+        }
+
         binding.toolbarEditProfile.setNavigationOnClickListener {
             parentFragmentManager.popBackStack()
         }
@@ -51,14 +77,39 @@ class EditProfileFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            val editor = sharedPref.edit()
-            editor.putString("nama", newNama)
-            editor.putString("no_hp", newNoHp)
-            editor.putString("password", newPassword)
-            editor.apply()
+            binding.btnSimpanProfile.isEnabled = false
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    val updated = SupabaseClient.apiService.updateUser(
+                        "eq.$currentUsername",
+                        mapOf(
+                            "nama" to newNama,
+                            "no_hp" to newNoHp,
+                            "password" to newPassword
+                        )
+                    )
 
-            Toast.makeText(requireContext(), "Profil berhasil diperbarui!", Toast.LENGTH_SHORT).show()
-            parentFragmentManager.popBackStack()
+                    // Daftar kosong berarti tidak ada baris yang berubah di server
+                    if (updated.isEmpty()) {
+                        Toast.makeText(requireContext(), "Profil gagal diperbarui di server", Toast.LENGTH_SHORT).show()
+                        binding.btnSimpanProfile.isEnabled = true
+                        return@launch
+                    }
+
+                    // Data di HP hanya diubah setelah server berhasil, agar keduanya sama
+                    sharedPref.edit()
+                        .putString("nama", newNama)
+                        .putString("no_hp", newNoHp)
+                        .putString("password", newPassword)
+                        .apply()
+
+                    Toast.makeText(requireContext(), "Profil berhasil diperbarui!", Toast.LENGTH_SHORT).show()
+                    parentFragmentManager.popBackStack()
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), "Gagal menyimpan, periksa koneksi internet", Toast.LENGTH_SHORT).show()
+                    binding.btnSimpanProfile.isEnabled = true
+                }
+            }
         }
     }
 

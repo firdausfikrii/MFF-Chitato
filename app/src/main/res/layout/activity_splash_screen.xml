@@ -26,15 +26,17 @@
             android:src="@drawable/logo" />
 
         <TextView
+            android:fontFamily="@font/fraunces"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="RENGGINANG SABIT"
             android:textColor="@color/gold"
-            android:textSize="24sp"
+            android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextView
+            android:fontFamily="@font/inter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -45,6 +47,7 @@
     </LinearLayout>
 
     <TextView
+        android:fontFamily="@font/inter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"

@@ -13,6 +13,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbarCheckout"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -52,6 +53,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="📍 Alamat Pengiriman"
@@ -60,6 +62,7 @@
                         android:textStyle="bold" />
 
                     <EditText
+                        android:fontFamily="@font/inter"
                         android:id="@+id/etAlamat"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -72,6 +75,7 @@
                         android:textSize="14sp" />
 
                     <EditText
+                        android:fontFamily="@font/inter"
                         android:id="@+id/etCatatan"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -104,6 +108,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="💳 Metode Pembayaran"
@@ -118,6 +123,7 @@
                         android:layout_marginTop="8dp">
 
                         <RadioButton
+                            android:fontFamily="@font/inter"
                             android:id="@+id/rbTransferBank"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -128,6 +134,7 @@
                             android:textSize="14sp" />
 
                         <RadioButton
+                            android:fontFamily="@font/inter"
                             android:id="@+id/rbEWallet"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -137,6 +144,7 @@
                             android:textSize="14sp" />
 
                         <RadioButton
+                            android:fontFamily="@font/inter"
                             android:id="@+id/rbCOD"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -169,6 +177,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="📝 Ringkasan Pembayaran"
@@ -183,6 +192,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -191,6 +201,7 @@
                             android:textSize="14sp" />
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:id="@+id/tvCheckoutSubtotal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -208,6 +219,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -216,6 +228,7 @@
                             android:textSize="14sp" />
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:id="@+id/tvCheckoutShipping"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -238,6 +251,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -247,6 +261,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:id="@+id/tvCheckoutTotal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -262,6 +277,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <Button
+                android:fontFamily="@font/inter"
                 android:id="@+id/btnConfirmPayment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -271,7 +287,7 @@
                 android:padding="12dp"
                 android:text="Konfirmasi &amp; Bayar Sekarang"
                 android:textColor="@color/white"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 app:cornerRadius="12dp" />
 

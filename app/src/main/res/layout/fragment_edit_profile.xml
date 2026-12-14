@@ -13,6 +13,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbarEditProfile"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -51,6 +52,7 @@
                     android:padding="20dp">
 
                     <TextView
+                        android:fontFamily="@font/fraunces"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Perbarui Data Akun"
@@ -59,6 +61,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -68,6 +71,7 @@
 
                     <!-- Nama Lengkap -->
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
@@ -77,6 +81,7 @@
                         android:textStyle="bold" />
 
                     <EditText
+                        android:fontFamily="@font/inter"
                         android:id="@+id/etEditNama"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -89,6 +94,7 @@
 
                     <!-- Nomor HP -->
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
@@ -98,6 +104,7 @@
                         android:textStyle="bold" />
 
                     <EditText
+                        android:fontFamily="@font/inter"
                         android:id="@+id/etEditNoHp"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -110,6 +117,7 @@
 
                     <!-- Username (Read only) -->
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
@@ -119,6 +127,7 @@
                         android:textStyle="bold" />
 
                     <EditText
+                        android:fontFamily="@font/inter"
                         android:id="@+id/etEditUsername"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -131,6 +140,7 @@
 
                     <!-- Password -->
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
@@ -140,6 +150,7 @@
                         android:textStyle="bold" />
 
                     <EditText
+                        android:fontFamily="@font/inter"
                         android:id="@+id/etEditPassword"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
@@ -152,6 +163,7 @@
 
                     <!-- Tombol Simpan -->
                     <Button
+                        android:fontFamily="@font/inter"
                         android:id="@+id/btnSimpanProfile"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -159,7 +171,7 @@
                         android:backgroundTint="@color/green_primary"
                         android:text="Simpan Perubahan"
                         android:textColor="@color/white"
-                        android:textSize="14sp"
+                        android:textSize="16sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
 

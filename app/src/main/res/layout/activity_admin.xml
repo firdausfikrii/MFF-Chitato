@@ -13,6 +13,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbarAdmin"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -63,6 +64,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:fontFamily="@font/fraunces"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Administrator System"
@@ -71,6 +73,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:fontFamily="@font/inter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -92,6 +95,7 @@
                 android:orientation="horizontal">
 
                 <Button
+                    android:fontFamily="@font/inter"
                     android:id="@+id/btnTabProducts"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -104,6 +108,7 @@
                     app:cornerRadius="10dp" />
 
                 <Button
+                    android:fontFamily="@font/inter"
                     android:id="@+id/btnTabLocations"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
@@ -127,6 +132,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:fontFamily="@font/fraunces"
                     android:id="@+id/tvAdminSectionTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -137,6 +143,7 @@
                     android:textStyle="bold" />
 
                 <Button
+                    android:fontFamily="@font/inter"
                     android:id="@+id/btnAddAdminItem"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -160,6 +167,8 @@
 
             <!-- Logout Button -->
             <Button
+                android:fontFamily="@font/inter"
+                android:textStyle="bold"
                 android:id="@+id/btnAdminLogout"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
@@ -168,7 +177,7 @@
                 android:layout_marginBottom="24dp"
                 android:text="Logout Admin"
                 android:textColor="#C62828"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 app:strokeColor="#C62828" />
 
         </LinearLayout>

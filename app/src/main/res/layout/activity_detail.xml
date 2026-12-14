@@ -14,6 +14,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -51,6 +52,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:id="@+id/tvNamaProduk"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -61,6 +63,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/tvHargaProduk"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -71,15 +74,17 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/tvDeskripsiProduk"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Rengginang renyah dengan cita rasa tradisional Nusantara."
                 android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <Button
+                android:fontFamily="@font/inter"
                 android:id="@+id/btnTambah"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

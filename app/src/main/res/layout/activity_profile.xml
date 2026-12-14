@@ -13,6 +13,7 @@
         android:layout_height="wrap_content">
 
         <androidx.appcompat.widget.Toolbar
+            app:titleTextAppearance="@style/TextAppearance.App.ToolbarTitle"
             android:id="@+id/toolbarProfile"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -67,16 +68,18 @@
                     </com.google.android.material.card.MaterialCardView>
 
                     <TextView
+                        android:fontFamily="@font/fraunces"
                         android:id="@+id/tvProfileName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="Developer Rengginang Sabit"
                         android:textColor="@color/gold"
-                        android:textSize="22sp"
+                        android:textSize="24sp"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -90,6 +93,7 @@
 
             <!-- Details Section -->
             <TextView
+                android:fontFamily="@font/fraunces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -116,6 +120,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="120dp"
                         android:layout_height="wrap_content"
                         android:text="Nama"
@@ -124,6 +129,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Muhammad Firdaus Fikri"
@@ -153,6 +159,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="120dp"
                         android:layout_height="wrap_content"
                         android:text="Media Sosial"
@@ -161,6 +168,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="instagram.com/firdausfikriii\ngithub.com/firdausfikriii"
@@ -189,6 +197,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="120dp"
                         android:layout_height="wrap_content"
                         android:text="Hobi"
@@ -197,6 +206,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Develop Aplikasi Mobile, Ngegame, dan Makan"
@@ -226,6 +236,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="120dp"
                         android:layout_height="wrap_content"
                         android:text="Kekuatan Terbesar"
@@ -234,6 +245,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:fontFamily="@font/inter"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Kemampuan Problem Solving, Konsistensi Tinggi, Kerjasama Tim, dan Cepat Belajar"

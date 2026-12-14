@@ -17,6 +17,8 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
+        app:itemTextAppearanceInactive="@style/TextAppearance.App.NavLabel"
+        app:itemTextAppearanceActive="@style/TextAppearance.App.NavLabel"
         android:id="@+id/bottom_nav_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

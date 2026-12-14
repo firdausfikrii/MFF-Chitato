@@ -28,6 +28,7 @@
             tools:src="@drawable/product_original" />
 
         <TextView
+            android:fontFamily="@font/inter"
             android:id="@+id/tvProductName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -40,6 +41,7 @@
             tools:text="Rengginang Original" />
 
         <TextView
+            android:fontFamily="@font/inter"
             android:id="@+id/tvProductPrice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -50,6 +52,7 @@
             tools:text="Rp25.000" />
 
         <Button
+            android:fontFamily="@font/inter"
             android:id="@+id/btnDetail"
             android:layout_width="match_parent"
             android:layout_height="38dp"

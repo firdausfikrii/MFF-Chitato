@@ -44,6 +44,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/tvOrderProductName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -53,6 +54,7 @@
                 tools:text="Rengginang Original" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/tvOrderPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -63,6 +65,7 @@
                 tools:text="Rp25.000" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/tvOrderStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -80,6 +83,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/tvOrderQty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -92,6 +96,7 @@
                 tools:text="1x" />
 
             <TextView
+                android:fontFamily="@font/inter"
                 android:id="@+id/btnDeleteOrder"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
